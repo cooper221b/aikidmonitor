@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  aikidmonitor:
+    build: .
+    container_name: aikidmonitor
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./logs:/app/logs
+      - ./models:/app/models
+      - ./output:/app/output
+      - ./config:/app/config
+    environment:
+      - DEBUG=True
+      - YOLO_DEVICE=cpu  # Change to 'cuda' if GPU available
+    restart: unless-stopped
+    devices:
+      # Uncomment for GPU support
+      # - /dev/video0:/dev/video0  # For webcam access
+    deploy:
+      resources:
+        reservations:
+          devices:
+            # Uncomment for GPU support
+            # - driver: nvidia
+            #   count: 1
+            #   capabilities: [gpu]
